@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.teaching.dao.ScoreMapper">
+
+    <select id="findAll" resultType="Score">
+        SELECT * FROM score
+        <where>
+            <if test="course != null and course != ''">
+                AND course = #{course}
+            </if>
+            <if test="semester != null and semester != ''">
+                AND semester = #{semester}
+            </if>
+        </where>
+        ORDER BY id
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countFiltered" resultType="long">
+        SELECT COUNT(*) FROM score
+        <where>
+            <if test="course != null and course != ''">
+                AND course = #{course}
+            </if>
+            <if test="semester != null and semester != ''">
+                AND semester = #{semester}
+            </if>
+        </where>
+    </select>
+
+    <select id="findById" resultType="Score">
+        SELECT * FROM score WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO score (student, course, score, semester)
+        VALUES (#{student}, #{course}, #{score}, #{semester})
+    </insert>
+
+    <update id="update">
+        UPDATE score SET student=#{student}, course=#{course},
+            score=#{score}, semester=#{semester}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM score WHERE id=#{id}
+    </delete>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM score
+    </select>
+
+    <select id="findAllScores" resultType="int">
+        SELECT score FROM score
+    </select>
+
+    <select id="findDistinctCourses" resultType="string">
+        SELECT DISTINCT course FROM score ORDER BY course
+    </select>
+
+    <select id="findDistinctSemesters" resultType="string">
+        SELECT DISTINCT semester FROM score ORDER BY semester
+    </select>
+
+    <select id="countGroupByRange" resultType="map">
+        SELECT
+            CASE
+                WHEN score >= 90 THEN '90-100'
+                WHEN score >= 80 THEN '80-89'
+                WHEN score >= 70 THEN '70-79'
+                WHEN score >= 60 THEN '60-69'
+                ELSE '&lt;60'
+            END AS name,
+            COUNT(*) AS value
+        FROM score
+        GROUP BY name
+        ORDER BY name DESC
+    </select>
+
+    <select id="studentAvgScores" resultType="map">
+        SELECT student AS name, ROUND(AVG(score), 1) AS value
+        FROM score
+        GROUP BY student
+        ORDER BY value DESC
+    </select>
+
+    <select id="scoreDistribution" resultType="map">
+        SELECT
+            CASE
+                WHEN score >= 90 THEN '90-100'
+                WHEN score >= 80 THEN '80-89'
+                WHEN score >= 70 THEN '70-79'
+                WHEN score >= 60 THEN '60-69'
+                ELSE '&lt;60'
+            END AS label,
+            COUNT(*) AS count,
+            ROUND(COUNT(*) * 100.0 / (SELECT COUNT(*) FROM score), 0) AS pct
+        FROM score
+        GROUP BY label
+        ORDER BY label DESC
+    </select>
+
+    <select id="courseAvgScores" resultType="map">
+        SELECT course, ROUND(AVG(score), 1) AS avg
+        FROM score
+        GROUP BY course
+        ORDER BY avg DESC
+    </select>
+
+</mapper>

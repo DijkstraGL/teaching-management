@@ -1,0 +1,28 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::                (v3.2.5)
+
+2026-05-30T16:29:14.816+08:00  INFO 40684 --- [           main] com.teaching.TeachingApplication         : Starting TeachingApplication v1.0.0 using Java 17.0.18 with PID 40684 (C:\Users\28063\Desktop\teaching-management\backend\target\teaching-management-backend-1.0.0.jar started by 28063 in C:\Users\28063\Desktop\teaching-management\backend)
+2026-05-30T16:29:14.820+08:00  INFO 40684 --- [           main] com.teaching.TeachingApplication         : No active profile set, falling back to 1 default profile: "default"
+2026-05-30T16:29:17.482+08:00  INFO 40684 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8081 (http)
+2026-05-30T16:29:17.493+08:00  INFO 40684 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-30T16:29:17.493+08:00  INFO 40684 --- [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.20]
+2026-05-30T16:29:17.544+08:00  INFO 40684 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-30T16:29:17.546+08:00  INFO 40684 --- [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2600 ms
+2026-05-30T16:29:20.585+08:00  INFO 40684 --- [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8081 (http) with context path ''
+2026-05-30T16:29:20.658+08:00  INFO 40684 --- [           main] com.teaching.TeachingApplication         : Started TeachingApplication in 6.498 seconds (process running for 7.179)
+2026-05-30T16:29:29.221+08:00  INFO 40684 --- [nio-8081-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-30T16:29:29.221+08:00  INFO 40684 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-30T16:29:29.221+08:00  INFO 40684 --- [nio-8081-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 0 ms
+2026-05-30T16:39:09.567+08:00  INFO 40684 --- [nio-8081-exec-4] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-30T16:39:10.045+08:00  INFO 40684 --- [nio-8081-exec-4] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@6bc61fcf
+2026-05-30T16:39:10.045+08:00  INFO 40684 --- [nio-8081-exec-4] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-30T16:43:01.447+08:00  WARN 40684 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=51s266ms152?s).
+2026-05-30T16:50:34.629+08:00  WARN 40684 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=4m3s115ms117?s200ns).
+2026-05-30T17:19:10.515+08:00  WARN 40684 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=14m35s663ms362?s600ns).
+2026-05-30T19:24:55.709+08:00  WARN 40684 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=1h22m14s36ms660?s400ns).

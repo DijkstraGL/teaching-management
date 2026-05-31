@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.teaching.dao.StudentMapper">
+
+    <select id="findAll" resultType="Student">
+        SELECT * FROM student
+        <if test="keyword != null and keyword != ''">
+            WHERE sno LIKE CONCAT('%', #{keyword}, '%')
+               OR name LIKE CONCAT('%', #{keyword}, '%')
+        </if>
+        ORDER BY id
+        LIMIT #{limit} OFFSET #{offset}
+    </select>
+
+    <select id="countFiltered" resultType="long">
+        SELECT COUNT(*) FROM student
+        <if test="keyword != null and keyword != ''">
+            WHERE sno LIKE CONCAT('%', #{keyword}, '%')
+               OR name LIKE CONCAT('%', #{keyword}, '%')
+        </if>
+    </select>
+
+    <select id="findById" resultType="Student">
+        SELECT * FROM student WHERE id = #{id}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO student (sno, name, gender, class_name, phone)
+        VALUES (#{sno}, #{name}, #{gender}, #{className}, #{phone})
+    </insert>
+
+    <update id="update">
+        UPDATE student SET sno=#{sno}, name=#{name}, gender=#{gender},
+            class_name=#{className}, phone=#{phone}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM student WHERE id=#{id}
+    </delete>
+
+    <select id="count" resultType="int">
+        SELECT COUNT(*) FROM student
+    </select>
+
+    <select id="countByGender" resultType="map">
+        SELECT gender AS name, COUNT(*) AS value FROM student GROUP BY gender ORDER BY value DESC
+    </select>
+
+    <select id="countByClassName" resultType="map">
+        SELECT class_name AS name, COUNT(*) AS value FROM student GROUP BY class_name ORDER BY value DESC
+    </select>
+
+    <select id="countBySno" resultType="int">
+        SELECT COUNT(*) FROM student WHERE sno = #{sno}
+    </select>
+
+</mapper>
